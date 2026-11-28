@@ -27,7 +27,10 @@ Get a Single Program by ID
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_program(con, "program1")
+  programs <- brapi_programs(con)
+  if (nrow(programs) > 0) {
+    brapi_program(con, programs$programDbId[1])
+  }
 }
 }
 

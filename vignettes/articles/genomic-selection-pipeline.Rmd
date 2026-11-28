@@ -64,7 +64,8 @@ pheno_by_study <- lapply(
   studies$studyDbId, brapi_study_data, con = con, fallback = TRUE
 )
 names(pheno_by_study) <- studies$studyDbId
-pheno_by_study[["study1"]]
+# The first study's data (an empty list if the server has none)
+head(pheno_by_study, 1)
 ```
 
 ```{r geno-live, eval = server_up}

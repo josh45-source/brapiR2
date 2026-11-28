@@ -35,7 +35,10 @@ through \code{...}:
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_calls(con, variantSetDbId = "variantset1")
+  vsets <- brapi_variant_sets(con)
+  if (nrow(vsets) > 0) {
+    brapi_calls(con, variantSetDbId = vsets$variantSetDbId[1])
+  }
 }
 }
 

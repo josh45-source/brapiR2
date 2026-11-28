@@ -28,7 +28,10 @@ Get a Single Location by ID
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_location(con, "location_01")
+  locations <- brapi_locations(con)
+  if (nrow(locations) > 0) {
+    brapi_location(con, locations$locationDbId[1])
+  }
 }
 }
 

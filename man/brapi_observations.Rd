@@ -36,7 +36,10 @@ through \code{...}:
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_observations(con, studyDbId = "study1")
+  studies <- brapi_studies(con)
+  if (nrow(studies) > 0) {
+    brapi_observations(con, studyDbId = studies$studyDbId[1])
+  }
 }
 }
 

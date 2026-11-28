@@ -28,7 +28,10 @@ it may represent a chromosome, a scaffold, or a generic linkage group.
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_map_linkage_groups(con, "genome_map1")
+  maps <- brapi_maps(con)
+  if (nrow(maps) > 0) {
+    brapi_map_linkage_groups(con, maps$mapDbId[1])
+  }
 }
 }
 

@@ -28,7 +28,10 @@ Get a Single Genome Map by ID
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_map(con, "genome_map1")
+  maps <- brapi_maps(con)
+  if (nrow(maps) > 0) {
+    brapi_map(con, maps$mapDbId[1])
+  }
 }
 }
 

@@ -52,7 +52,10 @@ brapi_programs <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_program(con, "program1")
+#'   programs <- brapi_programs(con)
+#'   if (nrow(programs) > 0) {
+#'     brapi_program(con, programs$programDbId[1])
+#'   }
 #' }
 #' }
 #'
@@ -114,7 +117,10 @@ brapi_trials <- function(con, programDbId = NULL, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_trial(con, "trial1")
+#'   trials <- brapi_trials(con)
+#'   if (nrow(trials) > 0) {
+#'     brapi_trial(con, trials$trialDbId[1])
+#'   }
 #' }
 #' }
 #'
@@ -150,7 +156,10 @@ brapi_trial <- function(con, trialDbId) {
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
 #'   brapi_studies(con)
-#'   brapi_studies(con, trialDbId = "trial1")
+#'   trials <- brapi_trials(con)
+#'   if (nrow(trials) > 0) {
+#'     brapi_studies(con, trialDbId = trials$trialDbId[1])
+#'   }
 #' }
 #' }
 #'
@@ -177,7 +186,10 @@ brapi_studies <- function(con, trialDbId = NULL, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_study(con, "study1")
+#'   studies <- brapi_studies(con)
+#'   if (nrow(studies) > 0) {
+#'     brapi_study(con, studies$studyDbId[1])
+#'   }
 #' }
 #' }
 #'
@@ -235,7 +247,10 @@ brapi_locations <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_location(con, "location_01")
+#'   locations <- brapi_locations(con)
+#'   if (nrow(locations) > 0) {
+#'     brapi_location(con, locations$locationDbId[1])
+#'   }
 #' }
 #' }
 #'
@@ -327,8 +342,11 @@ brapi_lists <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   lst <- brapi_list(con, "list1")
-#'   lst$data[[1]]
+#'   lists <- brapi_lists(con)
+#'   if (nrow(lists) > 0) {
+#'     lst <- brapi_list(con, lists$listDbId[1])
+#'     lst$data[[1]]
+#'   }
 #' }
 #' }
 #'

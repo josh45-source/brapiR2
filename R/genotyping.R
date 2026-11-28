@@ -57,7 +57,10 @@ brapi_samples <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_variants(con, variantSetDbId = "variantset1")
+#'   vsets <- brapi_variant_sets(con)
+#'   if (nrow(vsets) > 0) {
+#'     brapi_variants(con, variantSetDbId = vsets$variantSetDbId[1])
+#'   }
 #' }
 #' }
 #'
@@ -122,7 +125,10 @@ brapi_variant_sets <- function(con, studyDbId = NULL, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_calls(con, variantSetDbId = "variantset1")
+#'   vsets <- brapi_variant_sets(con)
+#'   if (nrow(vsets) > 0) {
+#'     brapi_calls(con, variantSetDbId = vsets$variantSetDbId[1])
+#'   }
 #' }
 #' }
 #'
@@ -255,7 +261,10 @@ brapi_reference_sets <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_allele_matrix(con, variantSetDbId = "variantset1")
+#'   vsets <- brapi_variant_sets(con)
+#'   if (nrow(vsets) > 0) {
+#'     brapi_allele_matrix(con, variantSetDbId = vsets$variantSetDbId[1])
+#'   }
 #' }
 #' }
 #'
@@ -404,7 +413,10 @@ allele_matrix_block <- function(result) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_search_variants(con, variantSetDbIds = "variantset1")
+#'   vsets <- brapi_variant_sets(con)
+#'   if (nrow(vsets) > 0) {
+#'     brapi_search_variants(con, variantSetDbIds = vsets$variantSetDbId[1])
+#'   }
 #' }
 #' }
 #'
@@ -431,7 +443,10 @@ brapi_search_variants <- function(con, variantSetDbIds = NULL, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_search_calls(con, variantSetDbIds = "variantset1")
+#'   vsets <- brapi_variant_sets(con)
+#'   if (nrow(vsets) > 0) {
+#'     brapi_search_calls(con, variantSetDbIds = vsets$variantSetDbId[1])
+#'   }
 #' }
 #' }
 #'
@@ -483,11 +498,14 @@ brapi_search_calls <- function(con, variantSetDbIds = NULL,
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   dosage <- brapi_get_dosage_matrix(con, "variantset1")
-#'   dim(dosage)
-#'   # Use with rrBLUP:
-#'   # library(rrBLUP)
-#'   # result <- mixed.solve(y = pheno$yield, Z = dosage)
+#'   vsets <- brapi_variant_sets(con)
+#'   if (nrow(vsets) > 0) {
+#'     dosage <- brapi_get_dosage_matrix(con, vsets$variantSetDbId[1])
+#'     dim(dosage)
+#'     # Use with rrBLUP:
+#'     # library(rrBLUP)
+#'     # result <- mixed.solve(y = pheno$yield, Z = dosage)
+#'   }
 #' }
 #' }
 #'
@@ -636,8 +654,14 @@ genotype_dosages <- function(calls, sep, unknown_string) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_get_marker_map(con, mapDbId = "genome_map1")
-#'   brapi_get_marker_map(con, variantSetDbId = "variantset1")
+#'   maps <- brapi_maps(con)
+#'   if (nrow(maps) > 0) {
+#'     brapi_get_marker_map(con, mapDbId = maps$mapDbId[1])
+#'   }
+#'   vsets <- brapi_variant_sets(con)
+#'   if (nrow(vsets) > 0) {
+#'     brapi_get_marker_map(con, variantSetDbId = vsets$variantSetDbId[1])
+#'   }
 #' }
 #' }
 #'

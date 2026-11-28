@@ -36,7 +36,10 @@ through \code{...}:
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
   brapi_studies(con)
-  brapi_studies(con, trialDbId = "trial1")
+  trials <- brapi_trials(con)
+  if (nrow(trials) > 0) {
+    brapi_studies(con, trialDbId = trials$trialDbId[1])
+  }
 }
 }
 

@@ -30,8 +30,11 @@ a single list together with its members in the \code{data} list-column.
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  lst <- brapi_list(con, "list1")
-  lst$data[[1]]
+  lists <- brapi_lists(con)
+  if (nrow(lists) > 0) {
+    lst <- brapi_list(con, lists$listDbId[1])
+    lst$data[[1]]
+  }
 }
 }
 
