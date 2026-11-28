@@ -9,6 +9,19 @@ server_up <- isTRUE(tryCatch(
   brapiR2::brapi_ping(con),
   error = function(e) FALSE
 ))
+
+# If a request fails partway through, the live chunks (eval = server_up,
+# error = 1) stop at the error instead of failing the build. This hook shows
+# the error with a note, and setting server_up to FALSE skips the live
+# chunks after it.
+knitr::knit_hooks$set(error = function(x, options) {
+  server_up <<- FALSE
+  paste0(
+    "\n\n```\n", x, "```\n\n",
+    "> **Note:** a request to the test server failed while this page was ",
+    "built, so the live output after this point was skipped.\n\n"
+  )
+})
 ```
 
 ```{r server-down-notice, eval = !server_up, echo = FALSE, results = "asis"}
@@ -53,7 +66,7 @@ temperature in a given year can matter more for yield than the site itself.
 This is why a study, not a location, is the unit an AMMI or GGE analysis
 treats as an environment.
 
-```{r explore-live, eval = server_up}
+```{r explore-live, eval = server_up, error = 1}
 library(brapiR2)
 library(dplyr)
 
@@ -67,7 +80,7 @@ seasons <- brapi_seasons(con)
 seasons
 ```
 
-```{r pheno-live, eval = server_up}
+```{r pheno-live, eval = server_up, error = 1}
 # This server doesn't honour the studyDbId filter on /observations, so
 # fallback = TRUE does an unfiltered fetch + client-side filter, finding
 # data that a direct brapi_observations(con, studyDbId = ...) call would

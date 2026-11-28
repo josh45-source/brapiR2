@@ -59,10 +59,12 @@ through \code{...}:
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  maps <- brapi_maps(con)
-  if (nrow(maps) > 0) {
-    brapi_marker_positions(con, mapDbId = maps$mapDbId[1])
-  }
+  tryCatch({
+    maps <- brapi_maps(con)
+    if (nrow(maps) > 0) {
+      brapi_marker_positions(con, mapDbId = maps$mapDbId[1])
+    }
+  }, error = function(e) message(conditionMessage(e)))
 }
 }
 

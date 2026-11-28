@@ -34,7 +34,9 @@ through \code{...}:
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_samples(con)
+  tryCatch({
+    brapi_samples(con)
+  }, error = function(e) message(conditionMessage(e)))
 }
 }
 

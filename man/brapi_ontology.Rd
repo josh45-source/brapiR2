@@ -27,11 +27,13 @@ Get a Single Ontology by ID
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  # Look up the ontology the first observation variable refers to
-  vars <- brapi_observation_variables(con)
-  if (nrow(vars) > 0) {
-    brapi_ontology(con, vars$ontologyReference[[1]]$ontologyDbId)
-  }
+  tryCatch({
+    # Look up the ontology the first observation variable refers to
+    vars <- brapi_observation_variables(con)
+    if (nrow(vars) > 0) {
+      brapi_ontology(con, vars$ontologyReference[[1]]$ontologyDbId)
+    }
+  }, error = function(e) message(conditionMessage(e)))
 }
 }
 

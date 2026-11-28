@@ -26,8 +26,10 @@
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_programs(con)
-#'   brapi_programs(con, commonCropName = "rice")
+#'   tryCatch({
+#'     brapi_programs(con)
+#'     brapi_programs(con, commonCropName = "rice")
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -52,10 +54,12 @@ brapi_programs <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   programs <- brapi_programs(con)
-#'   if (nrow(programs) > 0) {
-#'     brapi_program(con, programs$programDbId[1])
-#'   }
+#'   tryCatch({
+#'     programs <- brapi_programs(con)
+#'     if (nrow(programs) > 0) {
+#'       brapi_program(con, programs$programDbId[1])
+#'     }
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -90,7 +94,9 @@ brapi_program <- function(con, programDbId) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_trials(con)
+#'   tryCatch({
+#'     brapi_trials(con)
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -117,10 +123,12 @@ brapi_trials <- function(con, programDbId = NULL, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   trials <- brapi_trials(con)
-#'   if (nrow(trials) > 0) {
-#'     brapi_trial(con, trials$trialDbId[1])
-#'   }
+#'   tryCatch({
+#'     trials <- brapi_trials(con)
+#'     if (nrow(trials) > 0) {
+#'       brapi_trial(con, trials$trialDbId[1])
+#'     }
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -155,11 +163,13 @@ brapi_trial <- function(con, trialDbId) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_studies(con)
-#'   trials <- brapi_trials(con)
-#'   if (nrow(trials) > 0) {
-#'     brapi_studies(con, trialDbId = trials$trialDbId[1])
-#'   }
+#'   tryCatch({
+#'     brapi_studies(con)
+#'     trials <- brapi_trials(con)
+#'     if (nrow(trials) > 0) {
+#'       brapi_studies(con, trialDbId = trials$trialDbId[1])
+#'     }
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -186,10 +196,12 @@ brapi_studies <- function(con, trialDbId = NULL, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   studies <- brapi_studies(con)
-#'   if (nrow(studies) > 0) {
-#'     brapi_study(con, studies$studyDbId[1])
-#'   }
+#'   tryCatch({
+#'     studies <- brapi_studies(con)
+#'     if (nrow(studies) > 0) {
+#'       brapi_study(con, studies$studyDbId[1])
+#'     }
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -222,7 +234,9 @@ brapi_study <- function(con, studyDbId) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_locations(con)
+#'   tryCatch({
+#'     brapi_locations(con)
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -247,10 +261,12 @@ brapi_locations <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   locations <- brapi_locations(con)
-#'   if (nrow(locations) > 0) {
-#'     brapi_location(con, locations$locationDbId[1])
-#'   }
+#'   tryCatch({
+#'     locations <- brapi_locations(con)
+#'     if (nrow(locations) > 0) {
+#'       brapi_location(con, locations$locationDbId[1])
+#'     }
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -283,7 +299,9 @@ brapi_location <- function(con, locationDbId) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_seasons(con)
+#'   tryCatch({
+#'     brapi_seasons(con)
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -313,7 +331,9 @@ brapi_seasons <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_lists(con)
+#'   tryCatch({
+#'     brapi_lists(con)
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -342,11 +362,13 @@ brapi_lists <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   lists <- brapi_lists(con)
-#'   if (nrow(lists) > 0) {
-#'     lst <- brapi_list(con, lists$listDbId[1])
-#'     lst$data[[1]]
-#'   }
+#'   tryCatch({
+#'     lists <- brapi_lists(con)
+#'     if (nrow(lists) > 0) {
+#'       lst <- brapi_list(con, lists$listDbId[1])
+#'       lst$data[[1]]
+#'     }
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -390,7 +412,9 @@ brapi_list <- function(con, listDbId) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_people(con)
+#'   tryCatch({
+#'     brapi_people(con)
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -423,7 +447,9 @@ brapi_people <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_server_info(con)
+#'   tryCatch({
+#'     brapi_server_info(con)
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'

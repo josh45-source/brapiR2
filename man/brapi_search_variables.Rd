@@ -29,7 +29,9 @@ Search Observation Variables
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_search_variables(con, traitClasses = "agronomic")
+  tryCatch({
+    brapi_search_variables(con, traitClasses = "agronomic")
+  }, error = function(e) message(conditionMessage(e)))
 }
 }
 

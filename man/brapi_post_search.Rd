@@ -56,8 +56,10 @@ record; an unusual one may need reshaping yourself.
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_post_search(con, "/search/germplasm",
-                    body = list(germplasmNames = "Tomatillo Fantastico"))
+  tryCatch({
+    brapi_post_search(con, "/search/germplasm",
+                      body = list(germplasmNames = "Tomatillo Fantastico"))
+  }, error = function(e) message(conditionMessage(e)))
 }
 }
 

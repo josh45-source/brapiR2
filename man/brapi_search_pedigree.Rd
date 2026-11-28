@@ -58,7 +58,9 @@ returned tibble and its relationship to \code{\link[=brapi_germplasm_pedigree]{b
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_search_pedigree(con, includeParents = TRUE)
+  tryCatch({
+    brapi_search_pedigree(con, includeParents = TRUE)
+  }, error = function(e) message(conditionMessage(e)))
 }
 }
 

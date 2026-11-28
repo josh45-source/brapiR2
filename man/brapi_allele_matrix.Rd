@@ -44,10 +44,12 @@ fetches only that page of that dimension.
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  vsets <- brapi_variant_sets(con)
-  if (nrow(vsets) > 0) {
-    brapi_allele_matrix(con, variantSetDbId = vsets$variantSetDbId[1])
-  }
+  tryCatch({
+    vsets <- brapi_variant_sets(con)
+    if (nrow(vsets) > 0) {
+      brapi_allele_matrix(con, variantSetDbId = vsets$variantSetDbId[1])
+    }
+  }, error = function(e) message(conditionMessage(e)))
 }
 }
 

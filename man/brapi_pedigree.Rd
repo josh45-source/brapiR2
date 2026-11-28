@@ -84,7 +84,9 @@ through \code{...}:
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_pedigree(con, includeParents = TRUE, includeProgeny = TRUE)
+  tryCatch({
+    brapi_pedigree(con, includeParents = TRUE, includeProgeny = TRUE)
+  }, error = function(e) message(conditionMessage(e)))
 }
 }
 

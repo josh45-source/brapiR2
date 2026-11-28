@@ -49,14 +49,16 @@ error.
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  vsets <- brapi_variant_sets(con)
-  if (nrow(vsets) > 0) {
-    dosage <- brapi_get_dosage_matrix(con, vsets$variantSetDbId[1])
-    dim(dosage)
-    # Use with rrBLUP:
-    # library(rrBLUP)
-    # result <- mixed.solve(y = pheno$yield, Z = dosage)
-  }
+  tryCatch({
+    vsets <- brapi_variant_sets(con)
+    if (nrow(vsets) > 0) {
+      dosage <- brapi_get_dosage_matrix(con, vsets$variantSetDbId[1])
+      dim(dosage)
+      # Use with rrBLUP:
+      # library(rrBLUP)
+      # result <- mixed.solve(y = pheno$yield, Z = dosage)
+    }
+  }, error = function(e) message(conditionMessage(e)))
 }
 }
 

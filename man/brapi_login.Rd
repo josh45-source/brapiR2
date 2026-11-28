@@ -32,8 +32,10 @@ server. Servers without it need \code{\link[=brapi_login_oauth2]{brapi_login_oau
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  con <- brapi_login(con, "brapi_reader", "brapi_reader")
-  con
+  tryCatch({
+    con <- brapi_login(con, "brapi_reader", "brapi_reader")
+    con
+  }, error = function(e) message(conditionMessage(e)))
 }
 }
 

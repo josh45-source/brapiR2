@@ -32,7 +32,9 @@ through \code{...}:
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_crosses(con)
+  tryCatch({
+    brapi_crosses(con)
+  }, error = function(e) message(conditionMessage(e)))
 }
 }
 
