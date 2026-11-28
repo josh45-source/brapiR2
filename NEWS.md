@@ -8,6 +8,12 @@
   first, and do nothing when the server returns none. The README quick start
   and the genomic selection article look IDs up the same way (#75).
 
+## Internal
+
+* The pkgcheck workflow now runs when R-CMD-check finishes on `main`, or by
+  hand, instead of on every push and pull request. It used to finish first
+  and so graded the previous commit's R-CMD-check (#42).
+
 # brapiR2 0.2.1
 
 ## Bug fixes
