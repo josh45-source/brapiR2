@@ -27,7 +27,10 @@ Get a Single Study by ID
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_study(con, "study1")
+  studies <- brapi_studies(con)
+  if (nrow(studies) > 0) {
+    brapi_study(con, studies$studyDbId[1])
+  }
 }
 }
 

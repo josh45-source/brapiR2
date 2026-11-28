@@ -123,10 +123,12 @@ brapi_trials(con) |>
   head()
 
 # 3. Get phenotypic data in analysis-ready wide format
-data <- brapi_study_data(con, "study1")
+studies <- brapi_studies(con)
+data <- brapi_study_data(con, studies$studyDbId[1])
 
 # 4. Get genotypic data as a dosage matrix for GS
-dosage <- brapi_get_dosage_matrix(con, "variantset1")
+vsets <- brapi_variant_sets(con)
+dosage <- brapi_get_dosage_matrix(con, vsets$variantSetDbId[1])
 
 # 5. Parallel fetch across multiple studies - set the backend yourself;
 #    brapi_fetch_parallel() uses whatever plan is active rather than
@@ -135,7 +137,7 @@ future::plan(future::multisession, workers = 4)
 all_data <- brapi_fetch_parallel(
   con,
   brapi_study_data,
-  ids = c("study1", "study2", "study3")
+  ids = studies$studyDbId
 )
 future::plan(future::sequential) # shut the workers back down when done
 ```

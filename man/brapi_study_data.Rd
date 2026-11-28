@@ -44,9 +44,12 @@ production server, so it is off by default.
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  # The test server ignores the studyDbId filter, so opt in to the fallback
-  data <- brapi_study_data(con, "study1", fallback = TRUE)
-  head(data)
+  studies <- brapi_studies(con)
+  if (nrow(studies) > 0) {
+    # The test server ignores the studyDbId filter, so use the fallback
+    data <- brapi_study_data(con, studies$studyDbId[1], fallback = TRUE)
+    head(data)
+  }
 }
 }
 

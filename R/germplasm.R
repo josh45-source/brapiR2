@@ -50,7 +50,10 @@ brapi_germplasm <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_germplasm_detail(con, "germplasm1")
+#'   germplasm <- brapi_germplasm(con)
+#'   if (nrow(germplasm) > 0) {
+#'     brapi_germplasm_detail(con, germplasm$germplasmDbId[1])
+#'   }
 #' }
 #' }
 #'
@@ -89,7 +92,10 @@ brapi_germplasm_detail <- function(con, germplasmDbId) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_germplasm_pedigree(con, "germplasm1")
+#'   germplasm <- brapi_germplasm(con)
+#'   if (nrow(germplasm) > 0) {
+#'     brapi_germplasm_pedigree(con, germplasm$germplasmDbId[1])
+#'   }
 #' }
 #' }
 #'
@@ -131,7 +137,10 @@ brapi_germplasm_pedigree <- function(con, germplasmDbId, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_germplasm_progeny(con, "germplasm1")
+#'   germplasm <- brapi_germplasm(con)
+#'   if (nrow(germplasm) > 0) {
+#'     brapi_germplasm_progeny(con, germplasm$germplasmDbId[1])
+#'   }
 #' }
 #' }
 #'

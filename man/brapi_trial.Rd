@@ -27,7 +27,10 @@ Get a Single Trial by ID
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_trial(con, "trial1")
+  trials <- brapi_trials(con)
+  if (nrow(trials) > 0) {
+    brapi_trial(con, trials$trialDbId[1])
+  }
 }
 }
 

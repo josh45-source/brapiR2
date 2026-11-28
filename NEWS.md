@@ -1,5 +1,13 @@
 # brapiR2 (development version)
 
+## Documentation
+
+* Examples no longer hardcode test-server IDs such as `"list1"`, `"study1"`
+  or `"variantset1"`, which failed R CMD check once the server's demo data
+  changed. They now look up an existing ID with the matching list function
+  first, and do nothing when the server returns none. The README quick start
+  and the genomic selection article look IDs up the same way (#75).
+
 # brapiR2 0.2.1
 
 ## Bug fixes

@@ -58,8 +58,14 @@ and \href{https://github.com/plantbreeding/BrAPI/blob/V2.1/Specification/BrAPI-G
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_get_marker_map(con, mapDbId = "genome_map1")
-  brapi_get_marker_map(con, variantSetDbId = "variantset1")
+  maps <- brapi_maps(con)
+  if (nrow(maps) > 0) {
+    brapi_get_marker_map(con, mapDbId = maps$mapDbId[1])
+  }
+  vsets <- brapi_variant_sets(con)
+  if (nrow(vsets) > 0) {
+    brapi_get_marker_map(con, variantSetDbId = vsets$variantSetDbId[1])
+  }
 }
 }
 
