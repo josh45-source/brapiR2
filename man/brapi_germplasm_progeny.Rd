@@ -38,10 +38,12 @@ through \code{...}:
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  germplasm <- brapi_germplasm(con)
-  if (nrow(germplasm) > 0) {
-    brapi_germplasm_progeny(con, germplasm$germplasmDbId[1])
-  }
+  tryCatch({
+    germplasm <- brapi_germplasm(con)
+    if (nrow(germplasm) > 0) {
+      brapi_germplasm_progeny(con, germplasm$germplasmDbId[1])
+    }
+  }, error = function(e) message(conditionMessage(e)))
 }
 }
 

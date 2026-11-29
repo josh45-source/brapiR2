@@ -14,6 +14,19 @@ server_up <- isTRUE(tryCatch(
   brapiR2::brapi_ping(con),
   error = function(e) FALSE
 ))
+
+# If a request fails partway through, the live chunks (eval = server_up,
+# error = 1) stop at the error instead of failing the build. This hook shows
+# the error with a note, and setting server_up to FALSE skips the live
+# chunks after it.
+knitr::knit_hooks$set(error = function(x, options) {
+  server_up <<- FALSE
+  paste0(
+    "\n\n```\n", x, "```\n\n",
+    "> **Note:** a request to the test server failed while this page was ",
+    "built, so the live output after this point was skipped.\n\n"
+  )
+})
 ```
 
 ```{r server-down-notice, eval = !server_up, echo = FALSE, results = "asis"}
@@ -50,7 +63,7 @@ install.packages(
 The examples below run live against the public BrAPI test server, which
 requires no authentication.
 
-```{r connect, eval = server_up}
+```{r connect, eval = server_up, error = 1}
 library(brapiR2)
 
 con <- brapi_connection("https://test-server.brapi.org")
@@ -86,7 +99,7 @@ program, and you find your way down. Note that what a breeder calls an
 "environment" in a multi-environment analysis corresponds to a BrAPI study,
 not a location, since the same site in two seasons is two environments.
 
-```{r explore, eval = server_up}
+```{r explore, eval = server_up, error = 1}
 library(dplyr)
 
 # List all breeding programs
@@ -124,7 +137,7 @@ on `/observations`; `fallback = TRUE` then fetches all observations and
 filters them client-side. It is off by default because on a production
 server that can be a very large download.
 
-```{r pheno, eval = server_up}
+```{r pheno, eval = server_up, error = 1}
 # Get analysis-ready wide format: one row per plot, one column per trait
 data <- brapi_study_data(con, studies$studyDbId[1], fallback = TRUE)
 data
@@ -136,7 +149,7 @@ fabricated numbers — this is the function's real, documented behaviour when
 a study has no data, not a bug in the example. Downstream code should check
 for this:
 
-```{r pheno-summary, eval = server_up}
+```{r pheno-summary, eval = server_up, error = 1}
 if (nrow(data) > 0) {
   trait_cols <- setdiff(
     names(data),
@@ -176,7 +189,7 @@ genotypes numerically this way is what allows them to enter a mixed model as
 a design matrix: additive marker effects are then simply regression
 coefficients on allele count.
 
-```{r geno, eval = server_up}
+```{r geno, eval = server_up, error = 1}
 # List available variant sets (genotyping datasets)
 vsets <- brapi_variant_sets(con)
 vsets
@@ -200,7 +213,7 @@ marker on a named *map* instead of a reference assembly — genetic
 and `unit` fields — and the same marker can appear on more than one map.
 `brapi_get_marker_map()` now reads from there instead:
 
-```{r geno-map, eval = server_up}
+```{r geno-map, eval = server_up, error = 1}
 # Positions for every variant in the set, wherever they have been placed
 markers <- brapi_get_marker_map(con, variantSetDbId = vs_id)
 markers
@@ -212,7 +225,7 @@ above states the exact count rather than silently returning a shorter
 tibble. If you already know which map you care about, querying it directly
 skips the variant-set lookup and returns the same shape:
 
-```{r geno-map-by-id, eval = server_up}
+```{r geno-map-by-id, eval = server_up, error = 1}
 maps <- brapi_maps(con)
 maps[, c("mapDbId", "mapName", "type", "unit")]
 ```
@@ -222,11 +235,11 @@ unit. That's inconsistent fixture data on this particular server, not
 something brapiR2 or the BrAPI specification produces. On a real server
 the two fields agree.
 
-```{r geno-map-by-id-2, eval = server_up}
+```{r geno-map-by-id-2, eval = server_up, error = 1}
 brapi_get_marker_map(con, mapDbId = maps$mapDbId[1])
 ```
 
-```{r geno-dosage, eval = server_up}
+```{r geno-dosage, eval = server_up, error = 1}
 # Get dosage matrix for genomic selection (samples x markers, values 0/1/2)
 dosage <- brapi_get_dosage_matrix(con, vs_id)
 dim(dosage)
@@ -333,7 +346,7 @@ per render. It is off by default and enabled per connection. Connections
 that share a cache directory share entries only if they make the same
 request with the same credentials.
 
-```{r performance, eval = server_up}
+```{r performance, eval = server_up, error = 1}
 # Enable caching — repeated calls within the TTL return instantly
 cache_dir <- tempfile("brapi_cache_")
 dir.create(cache_dir)
@@ -358,7 +371,7 @@ backend, and shutting it down afterwards, is yours to do. See
 available backends, and DESIGN.md for why the package does not set one for
 you:
 
-```{r parallel, eval = server_up && requireNamespace("furrr", quietly = TRUE) && requireNamespace("future", quietly = TRUE)}
+```{r parallel, eval = server_up && requireNamespace("furrr", quietly = TRUE) && requireNamespace("future", quietly = TRUE), error = 1}
 future::plan(future::multisession, workers = 2)
 
 # Fetch study data from multiple studies in parallel (all studies on the
@@ -378,7 +391,7 @@ Since you set the plan, shutting the workers back down when you're done
 with them is your responsibility too, not something the package does for
 you on exit:
 
-```{r cleanup-parallel, eval = server_up && requireNamespace("future", quietly = TRUE)}
+```{r cleanup-parallel, eval = requireNamespace("future", quietly = TRUE)}
 future::plan(future::sequential)
 ```
 

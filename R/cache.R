@@ -119,17 +119,17 @@ brapi_cache_clear <- function(con) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   studies <- brapi_studies(con)
-#'   if (nrow(studies) > 0) {
-#'     study_ids <- head(studies$studyDbId, 3)
-#'
-#'     # Set the parallel backend yourself before calling;
-#'     # brapi_fetch_parallel() uses whatever plan is active rather than
-#'     # setting one for you.
-#'     future::plan(future::multisession, workers = 2)
-#'     all_data <- brapi_fetch_parallel(con, brapi_study_data, study_ids)
-#'     future::plan(future::sequential) # shut the workers back down when done
-#'   }
+#'   # Set the parallel backend yourself before calling; brapi_fetch_parallel()
+#'   # uses whatever plan is active rather than setting one for you.
+#'   future::plan(future::multisession, workers = 2)
+#'   tryCatch({
+#'     studies <- brapi_studies(con)
+#'     if (nrow(studies) > 0) {
+#'       study_ids <- head(studies$studyDbId, 3)
+#'       all_data <- brapi_fetch_parallel(con, brapi_study_data, study_ids)
+#'     }
+#'   }, error = function(e) message(conditionMessage(e)))
+#'   future::plan(future::sequential) # shut the workers back down when done
 #' }
 #' }
 #'

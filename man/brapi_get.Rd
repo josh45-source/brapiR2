@@ -47,12 +47,13 @@ functions are the better choice wherever one exists.
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
+  tryCatch({
+    # An endpoint brapiR2 does not wrap
+    brapi_get(con, "/commoncropnames")
 
-  # An endpoint brapiR2 does not wrap
-  brapi_get(con, "/commoncropnames")
-
-  # A query parameter no named function exposes
-  brapi_get(con, "/studies", query = list(active = "true"))
+    # A query parameter no named function exposes
+    brapi_get(con, "/studies", query = list(active = "true"))
+  }, error = function(e) message(conditionMessage(e)))
 }
 }
 

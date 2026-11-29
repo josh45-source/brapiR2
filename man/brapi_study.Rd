@@ -27,10 +27,12 @@ Get a Single Study by ID
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  studies <- brapi_studies(con)
-  if (nrow(studies) > 0) {
-    brapi_study(con, studies$studyDbId[1])
-  }
+  tryCatch({
+    studies <- brapi_studies(con)
+    if (nrow(studies) > 0) {
+      brapi_study(con, studies$studyDbId[1])
+    }
+  }, error = function(e) message(conditionMessage(e)))
 }
 }
 

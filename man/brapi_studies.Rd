@@ -35,11 +35,13 @@ through \code{...}:
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_studies(con)
-  trials <- brapi_trials(con)
-  if (nrow(trials) > 0) {
-    brapi_studies(con, trialDbId = trials$trialDbId[1])
-  }
+  tryCatch({
+    brapi_studies(con)
+    trials <- brapi_trials(con)
+    if (nrow(trials) > 0) {
+      brapi_studies(con, trialDbId = trials$trialDbId[1])
+    }
+  }, error = function(e) message(conditionMessage(e)))
 }
 }
 

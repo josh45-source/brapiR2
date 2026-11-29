@@ -9,6 +9,19 @@ server_up <- isTRUE(tryCatch(
   brapiR2::brapi_ping(con),
   error = function(e) FALSE
 ))
+
+# If a request fails partway through, the live chunks (eval = server_up,
+# error = 1) stop at the error instead of failing the build. This hook shows
+# the error with a note, and setting server_up to FALSE skips the live
+# chunks after it.
+knitr::knit_hooks$set(error = function(x, options) {
+  server_up <<- FALSE
+  paste0(
+    "\n\n```\n", x, "```\n\n",
+    "> **Note:** a request to the test server failed while this page was ",
+    "built, so the live output after this point was skipped.\n\n"
+  )
+})
 ```
 
 ```{r server-down-notice, eval = !server_up, echo = FALSE, results = "asis"}
@@ -49,7 +62,7 @@ model.
 These calls run against `https://test-server.brapi.org` and require no
 authentication.
 
-```{r pheno-live, eval = server_up}
+```{r pheno-live, eval = server_up, error = 1}
 library(brapiR2)
 library(dplyr)
 
@@ -68,7 +81,7 @@ names(pheno_by_study) <- studies$studyDbId
 head(pheno_by_study, 1)
 ```
 
-```{r geno-live, eval = server_up}
+```{r geno-live, eval = server_up, error = 1}
 vsets <- brapi_variant_sets(con)
 vsets
 
@@ -96,7 +109,7 @@ to a `sampleDbId`, and `brapi_samples()` links that same `sampleDbId` to a
 `germplasmDbId` - joining on `sampleDbId` (not `callSetDbId`; they're
 different ID spaces on this server).
 
-```{r overlap-live, eval = server_up}
+```{r overlap-live, eval = server_up, error = 1}
 pheno_germplasm <- unique(unlist(lapply(pheno_by_study, function(d) {
   if (nrow(d) > 0 && "germplasmDbId" %in% names(d)) {
     d$germplasmDbId
@@ -119,7 +132,7 @@ overlap <- intersect(pheno_germplasm, geno_germplasm)
 overlap
 ```
 
-Real, live result: `r if (server_up) length(overlap) else "(server unreachable at build time)"`
+Real, live result: `r if (server_up) length(overlap) else "(test server unavailable at build time)"`
 germplasm have both phenotype and genotype records on this server today.
 That is genuinely more than zero, but far short of the dozens of individuals
 a real genomic prediction exercise needs to fit a model and hold out a

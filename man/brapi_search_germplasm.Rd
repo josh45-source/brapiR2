@@ -39,7 +39,9 @@ Performs a BrAPI search for germplasm records matching the given criteria.
 \donttest{
 con <- brapi_connection("https://test-server.brapi.org")
 if (brapi_ping(con)) {
-  brapi_search_germplasm(con, commonCropNames = "Tomatillo")
+  tryCatch({
+    brapi_search_germplasm(con, commonCropNames = "Tomatillo")
+  }, error = function(e) message(conditionMessage(e)))
 }
 }
 
