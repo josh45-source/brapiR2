@@ -1,33 +1,30 @@
-## Resubmission
-
-This is a resubmission. The Debian pretest failed one test that expected &
-to be percent-encoded in a URL path; newer curl leaves it unencoded, which
-is equally valid. The test now checks the decoded path instead of an exact
-string.
-
 ## R CMD check results
 
 0 errors | 0 warnings | 0 notes
 
 ## Submission
 
-This is a patch release. It fixes several bugs that could return incorrect
-results without an error: allele matrix pagination, numeric precision in the
-response cache, dosage coding of collapsed homozygotes, and null genotype cells
-shifting the values after them. Because of these we are submitting within two
-months of 0.2.0.
+This is a patch release. In 0.2.1, several examples requested record IDs
+from the public BrAPI test server that the server no longer has since its
+demo data changed, so they failed with HTTP 404 when run with --run-donttest.
+In line with the CRAN policy on Internet resources, examples now look up
+existing IDs and turn a failed request into an informative message, and the
+vignette builds even if the server fails partway through. We are submitting
+within two months of 0.2.1 so that the version on CRAN complies.
 
 ## Internet resources
 
-brapiR2 is a client for the BrAPI web API. Examples and integration tests use
-the public BrAPI test server only after `brapi_ping()` receives a successful
-JSON response from it; otherwise the examples do not run and the tests are
-skipped. Integration tests are also skipped on CRAN.
+Examples and integration tests use the public BrAPI test server only after
+`brapi_ping()` receives a successful JSON response; a request that then fails
+prints a message instead of an error. Integration tests are skipped on CRAN.
+A few \donttest examples can take several seconds of elapsed time, with
+negligible CPU time, while waiting on the server's asynchronous search
+endpoints.
 
 ## Test environments
 
 * local Windows 11, R 4.6.1
-* win-builder: R-devel (2026-10-30 r90805) and R 4.6.2
+* win-builder: R-devel (2026-11-17 r90926) and R 4.6.2
 * GitHub Actions: macOS (R release), Windows (R release), Ubuntu (R-devel,
   release, oldrel-1 and 4.1)
 
